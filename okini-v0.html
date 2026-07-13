@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Okini | Café de Especialidad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Serif elegante) y Plus Jakarta Sans (Sans-serif moderno) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        okini: {
+                            base: '#F4F1EA',     // Beige cálido suave Japandi
+                            dark: '#2C2520',     // Marrón espresso profundo
+                            accent: '#8C7A6B',   // Tono arcilla/café suave
+                            green: '#5A6E58',    // Verde matcha suave
+                            cream: '#FAF8F5'     // Crema puro
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F1EA;
+            color: #2C2520;
+        }
+        .font-serif-title {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        /* Custom scrollbar to match aesthetics */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F1EA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8C7A6B;
+            border-radius: 3px;
+        }
+        /* Brew animation keyframes */
+        @keyframes liquidFill {
+            0% { height: 0%; opacity: 0.8; }
+            100% { height: 100%; opacity: 1; }
+        }
+        .liquid-pour {
+            animation: liquidFill 4s forwards cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes steam {
+            0% { transform: translateY(0) scale(0.9); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-30px) scale(1.1); opacity: 0; }
+        }
+        .steam-effect {
+            animation: steam 2.5s infinite linear;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- Header / Navigation -->
+<header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-okini-base/80 backdrop-blur-md border-b border-okini-dark/5" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex flex-col items-start group">
+            <span class="font-serif-title text-3xl font-semibold tracking-widest text-okini-dark transition-colors duration-300 group-hover:text-okini-accent">OKINI</span>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-okini-accent -mt-1">Café de Especialidad</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex space-x-8 items-center text-sm font-medium tracking-wider uppercase">
+            <a href="#filosofia" class="text-okini-dark hover:text-okini-accent transition-colors duration-200">Nuestra Filosofía</a>
+            <a href="#menu" class="text-okini-dark hover:text-okini-accent transition-colors duration-200">Menú</a>
+            <a href="#simulador" class="text-okini-dark hover:text-okini-accent transition-colors duration-200 flex items-center gap-1">
+                <span class="inline-block w-2 h-2 rounded-full bg-okini-green animate-pulse"></span> Laboratorio
+            </a>
+            <a href="#reservas" class="text-okini-dark hover:text-okini-accent transition-colors duration-200">Visítanos</a>
+        </nav>
+
+        <!-- Right Elements (Bandeja / Cart Indicator + CTA) -->
+        <div class="flex items-center space-x-4">
+            <!-- Tray/Cart button -->
+            <button onclick="toggleTraySidebar()" class="relative p-2.5 rounded-full bg-okini-cream text-okini-dark hover:bg-okini-accent hover:text-okini-cream transition-all duration-300 border border-okini-dark/10 shadow-sm" aria-label="Ver Bandeja de Pedido">
+                <i class="fa-solid fa-mug-hot text-lg"></i>
+                <span id="tray-count" class="absolute -top-1 -right-1 bg-okini-green text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-okini-base">0</span>
+            </button>
+
+            <!-- Book Table CTA -->
+            <a href="#reservas" class="hidden sm:inline-block px-5 py-2.5 text-xs tracking-widest uppercase font-semibold bg-okini-dark text-okini-cream rounded-full hover:bg-okini-accent transition-all duration-300 hover:shadow-md">
+                Reservar Mesa
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-okini-dark focus:outline-none" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-okini-cream border-b border-okini-dark/10 absolute top-20 left-0 w-full py-6 px-6 space-y-4 shadow-lg transition-all duration-300">
+        <a href="#filosofia" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-wider font-medium text-okini-dark hover:text-okini-accent">Nuestra Filosofía</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-wider font-medium text-okini-dark hover:text-okini-accent">Menú de Especialidad</a>
+        <a href="#simulador" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-wider font-medium text-okini-dark hover:text-okini-accent flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-okini-green inline-block"></span> Laboratorio de Extracción
+        </a>
+        <a href="#reservas" onclick="toggleMobileMenu()" class="block text-sm uppercase tracking-wider font-medium text-okini-dark hover:text-okini-accent">Reservar Mesa & Contacto</a>
+        <a href="#reservas" onclick="toggleMobileMenu()" class="block text-center w-full py-3 text-xs tracking-widest uppercase font-semibold bg-okini-dark text-okini-cream rounded-full">Reservar Mesa</a>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-gradient-to-b from-okini-base to-okini-cream">
+    <!-- Background abstract soft shapes -->
+    <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-okini-accent/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-okini-green/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        <!-- Text Intro (Left) -->
+        <div class="lg:col-span-6 space-y-8 text-center lg:text-left">
+            <div class="inline-flex items-center space-x-2 bg-okini-accent/10 px-4 py-1.5 rounded-full border border-okini-accent/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-okini-accent"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-okini-accent">Cafetería Boutique & Micro-Tostaduría</span>
+            </div>
+            
+            <h1 class="font-serif-title text-5xl sm:text-6xl lg:text-7xl font-light text-okini-dark leading-tight">
+                Un rincón de calma, <br>
+                <span class="font-serif italic text-okini-accent font-normal">una taza de perfección</span>.
+            </h1>
+            
+            <p class="text-stone-600 max-w-lg mx-auto lg:mx-0 leading-relaxed text-base sm:text-lg">
+                Okini nace del agradecimiento y el perfeccionismo. Fusionamos la precisión del diseño y la paciencia del café filtrado de especialidad para brindarte un refugio de paz en cada sorbo.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                <a href="#menu" class="px-8 py-4 bg-okini-dark hover:bg-okini-accent text-okini-cream font-medium tracking-wider uppercase text-xs rounded-full shadow-lg hover:shadow-xl transition-all duration-300">
+                    Explorar Menú
+                </a>
+                <a href="#simulador" class="px-8 py-4 border border-okini-dark/20 hover:border-okini-dark bg-transparent text-okini-dark font-medium tracking-wider uppercase text-xs rounded-full transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-flask"></i> Diseña tu Bebida
+                </a>
+            </div>
+
+            <!-- Features Highlights -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-okini-dark/10 max-w-md mx-auto lg:mx-0">
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif-title text-2xl font-bold text-okini-dark">88+</h3>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest">Puntaje SCA</p>
+                </div>
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif-title text-2xl font-bold text-okini-dark">Tueste</h3>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest">En Origen / Propio</p>
+                </div>
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif-title text-2xl font-bold text-okini-dark">Japandi</h3>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest">Atmósfera</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Coffee Ritual (Right) -->
+        <div class="lg:col-span-6 flex justify-center relative">
+            <div class="relative w-full max-w-md aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-okini-cream group">
+                <!-- Coffee Pouring Frame (High-quality Unsplash Specialty Coffee Image) -->
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1200&auto=format&fit=crop" 
+                     alt="Café de especialidad vertido en taza de cerámica" 
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                     onerror="this.src='https://placehold.co/600x600/3E2723/FAF8F5?text=Okini+Coffee';">
+                
+                <!-- Overlay details -->
+                <div class="absolute inset-0 bg-gradient-to-t from-okini-dark/70 via-transparent to-transparent flex items-end p-6">
+                    <div class="text-white">
+                        <p class="text-xs uppercase tracking-widest text-okini-base/80 mb-1">Método de la Casa</p>
+                        <h4 class="font-serif-title text-xl font-light">V60 sobre cerámica japonesa minimalista</h4>
+                    </div>
+                </div>
+
+                <!-- Small float badge -->
+                <div class="absolute top-4 right-4 bg-okini-cream/95 backdrop-blur-md px-3 py-2 rounded-lg shadow-md border border-okini-dark/5 flex items-center space-x-2">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-okini-green opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-okini-green"></span>
+                    </span>
+                    <span class="text-[10px] uppercase font-bold tracking-wider text-okini-dark">Baristas Certificados</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Philosophy & Origin Section -->
+<section id="filosofia" class="py-20 bg-okini-cream border-t border-b border-okini-dark/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-okini-accent text-xs font-semibold tracking-[0.25em] uppercase">Gratitud en cada grano</span>
+            <h2 class="font-serif-title text-4xl sm:text-5xl font-light text-okini-dark mt-2">La Filosofía Detrás de Okini</h2>
+            <div class="w-12 h-[1px] bg-okini-accent mx-auto mt-4"></div>
+            <p class="text-stone-600 mt-4 font-light">"Okini" proviene del dialecto tradicional de Osaka y significa "gracias". Refleja nuestro agradecimiento diario hacia los caficultores, la naturaleza y la comunidad que comparte con nosotros cada mañana.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Pillar 1 -->
+            <div class="bg-okini-base p-8 rounded-2xl border border-okini-dark/5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-okini-accent/10 flex items-center justify-center text-okini-accent mb-6">
+                        <i class="fa-solid fa-seedling text-xl"></i>
+                    </div>
+                    <h3 class="font-serif-title text-2xl font-semibold text-okini-dark mb-3">Trazabilidad Total</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed font-light">Trabajamos exclusivamente con microlotes seleccionados a mano. Conocemos el nombre del productor, la altura de la finca y el día exacto de la cosecha para garantizar un comercio justo de verdad.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-okini-dark/5 text-xs text-okini-accent tracking-widest uppercase">Grano Único & Limpio</div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="bg-okini-base p-8 rounded-2xl border border-okini-dark/5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-okini-green/10 flex items-center justify-center text-okini-green mb-6">
+                        <i class="fa-solid fa-fire-burner text-xl"></i>
+                    </div>
+                    <h3 class="font-serif-title text-2xl font-semibold text-okini-dark mb-3">Curva de Tueste Precisa</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed font-light">Tostamos localmente en lotes pequeños cada semana. Nuestra misión es revelar las notas intrínsecas de cada origen —flores, frutas maduras, cacao o especias— sin sobretostar nunca el grano.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-okini-dark/5 text-xs text-okini-green tracking-widest uppercase">Tueste Medio & Claro</div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="bg-okini-base p-8 rounded-2xl border border-okini-dark/5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-okini-dark/5 flex items-center justify-center text-okini-dark mb-6">
+                        <i class="fa-solid fa-infinity text-xl"></i>
+                    </div>
+                    <h3 class="font-serif-title text-2xl font-semibold text-okini-dark mb-3">Minimalismo Japandi</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed font-light">Nuestra barra física está diseñada para silenciar el ruido del exterior. Un espacio orgánico de madera clara, cerámica artesanal y una curaduría musical que te invita a la introspección.</p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-okini-dark/5 text-xs text-okini-dark tracking-widest uppercase">Espacio de Bienestar</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Specialty Menu Section -->
+<section id="menu" class="py-20 bg-okini-base">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-okini-accent text-xs font-semibold tracking-[0.25em] uppercase">Nuestra Barra</span>
+            <h2 class="font-serif-title text-4xl sm:text-5xl font-light text-okini-dark mt-2">La Carta de Okini</h2>
+            <div class="w-12 h-[1px] bg-okini-accent mx-auto mt-4"></div>
+            <p class="text-stone-600 mt-4 font-light">Selecciona una categoría para explorar nuestra selección diaria. Agrega tus favoritos a tu bandeja para planear tu experiencia ideal.</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12">
+            <button onclick="filterMenu('todos')" id="btn-filter-todos" class="filter-btn active px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 bg-okini-dark text-okini-cream shadow-sm">
+                Todos
+            </button>
+            <button onclick="filterMenu('filtrados')" id="btn-filter-filtrados" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 bg-okini-cream text-okini-dark hover:bg-okini-accent/20 border border-okini-dark/10">
+                Métodos Filtrados
+            </button>
+            <button onclick="filterMenu('espresso')" id="btn-filter-espresso" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 bg-okini-cream text-okini-dark hover:bg-okini-accent/20 border border-okini-dark/10">
+                Barra Espresso
+            </button>
+            <button onclick="filterMenu('especiales')" id="btn-filter-especiales" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 bg-okini-cream text-okini-dark hover:bg-okini-accent/20 border border-okini-dark/10">
+                Especiales de Matcha / Té
+            </button>
+            <button onclick="filterMenu('reposteria')" id="btn-filter-reposteria" class="filter-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-all duration-300 bg-okini-cream text-okini-dark hover:bg-okini-accent/20 border border-okini-dark/10">
+                Repostería Artesanal
+            </button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-container">
+            <!-- Menu items will be generated dynamically by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Lab / Brew Simulator Section -->
+<section id="simulador" class="py-20 bg-okini-dark text-okini-cream relative overflow-hidden">
+    <!-- Abstract subtle ambient elements for premium lab vibe -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-okini-accent/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-okini-green/5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-okini-accent text-xs font-semibold tracking-[0.25em] uppercase">Experiencia de Laboratorio</span>
+            <h2 class="font-serif-title text-4xl sm:text-5xl font-light text-okini-cream mt-2">Diseña Tu Taza de Filtro</h2>
+            <div class="w-12 h-[1px] bg-okini-accent mx-auto mt-4"></div>
+            <p class="text-stone-400 mt-4 font-light">Interactúa con nuestro simulador de extracción. Elige el grano de origen, el método de extracción y el perfil para ver su espectro de notas y de qué manera nuestro barista lo prepara para ti.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Lab Controls (Left) -->
+            <div class="lg:col-span-6 space-y-8">
+                <!-- Step 1: Select Coffee Bean Origin -->
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-okini-accent font-bold mb-3">1. Selecciona el Origen del Grano</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="setSimGrano('etiopia')" id="grano-etiopia" class="sim-grano-btn active p-3 bg-okini-base/10 hover:bg-okini-base/20 border-2 border-okini-accent rounded-xl text-left transition-all duration-300">
+                            <span class="block text-xs text-okini-accent uppercase tracking-widest font-bold">Etiopía</span>
+                            <span class="block text-base font-serif-title font-light mt-1">Yirgacheffe</span>
+                            <span class="block text-[10px] text-stone-400 mt-1">Floral y Citrico</span>
+                        </button>
+                        <button onclick="setSimGrano('colombia')" id="grano-colombia" class="sim-grano-btn p-3 bg-okini-base/10 hover:bg-okini-base/20 border border-okini-cream/10 rounded-xl text-left transition-all duration-300">
+                            <span class="block text-xs text-okini-accent uppercase tracking-widest font-bold">Colombia</span>
+                            <span class="block text-base font-serif-title font-light mt-1">Huila Pink</span>
+                            <span class="block text-[10px] text-stone-400 mt-1">Dulce & Frutal</span>
+                        </button>
+                        <button onclick="setSimGrano('kenia')" id="grano-kenia" class="sim-grano-btn p-3 bg-okini-base/10 hover:bg-okini-base/20 border border-okini-cream/10 rounded-xl text-left transition-all duration-300">
+                            <span class="block text-xs text-okini-accent uppercase tracking-widest font-bold">Kenia</span>
+                            <span class="block text-base font-serif-title font-light mt-1">Nyeri AA</span>
+                            <span class="block text-[10px] text-stone-400 mt-1">Frutos Rojos</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Select Brewing Method -->
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-okini-accent font-bold mb-3">2. Selecciona el Método de Extracción</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button onclick="setSimMetodo('v60')" id="metodo-v60" class="sim-metodo-btn active p-3 bg-okini-base/10 hover:bg-okini-base/20 border-2 border-okini-accent rounded-xl text-left transition-all duration-300">
+                            <span class="block text-xs text-okini-accent uppercase tracking-widest font-bold">V60</span>
+                            <span class="block text-[10px] text-stone-400 mt-1">Cuerpo ligero, claridad brillante de acidez.</span>
+                        </button>
+                        <button onclick="setSimMetodo('chemex')" id="metodo-chemex" class="sim-metodo-btn p-3 bg-okini-base/10 hover:bg-okini-base/20 border border-okini-cream/10 rounded-xl text-left transition-all duration-300">
+                            <span class="block text-xs text-okini-accent uppercase tracking-widest font-bold">Chemex</span>
+                            <span class="block text-[10px] text-stone-400 mt-1">Extremadamente limpio, taza ultra balanceada.</span>
+                        </button>
+                        <button onclick="setSimMetodo('prensa')" id="metodo-prensa" class="sim-metodo-btn p-3 bg-okini-base/10 hover:bg-okini-base/20 border border-okini-cream/10 rounded-xl text-left transition-all duration-300">
+                            <span class="block text-xs text-okini-accent uppercase tracking-widest font-bold">Prensa</span>
+                            <span class="block text-[10px] text-stone-400 mt-1">Cuerpo robusto, aceites aromáticos ricos.</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Run Brewing Button -->
+                <button onclick="runBrewSimulation()" class="w-full py-4 bg-okini-accent hover:bg-okini-green text-okini-cream text-xs uppercase tracking-widest font-bold rounded-xl transition-all duration-300 shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> Iniciar Extracción Simulada
+                </button>
+            </div>
+
+            <!-- Visualization Glass & Info (Right) -->
+            <div class="lg:col-span-6 bg-okini-base/5 p-8 rounded-2xl border border-okini-cream/10 flex flex-col items-center justify-center relative min-h-[420px]">
+                
+                <!-- Status bar message -->
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between text-xs border-b border-okini-cream/10 pb-3">
+                    <span class="text-stone-400">Estado del Laboratorio:</span>
+                    <span id="brew-status" class="font-bold text-okini-green">Listo para iniciar</span>
+                </div>
+
+                <!-- Simulated Brewing Vessel Design (SVG) -->
+                <div class="relative w-48 h-56 flex flex-col items-center justify-end my-6">
+                    <!-- Steam indicator (visible when brewing complete) -->
+                    <div id="steam-container" class="absolute -top-12 flex space-x-2 hidden">
+                        <div class="w-1 h-8 bg-okini-cream/20 rounded-full steam-effect" style="animation-delay: 0s;"></div>
+                        <div class="w-1.5 h-10 bg-okini-cream/30 rounded-full steam-effect" style="animation-delay: 0.5s;"></div>
+                        <div class="w-1 h-8 bg-okini-cream/20 rounded-full steam-effect" style="animation-delay: 1.2s;"></div>
+                    </div>
+
+                    <!-- Glass Decanter Outlines -->
+                    <div class="absolute inset-0 border-r-2 border-l-2 border-b-4 border-okini-cream/30 rounded-b-3xl flex items-end justify-center overflow-hidden w-36 mx-auto">
+                        <!-- Liquid Content (Animated brown shade representing brewed specialty coffee) -->
+                        <div id="liquid-cup" class="w-full bg-amber-900/80 transition-all duration-100 h-0 flex items-center justify-center relative">
+                            <!-- Liquid bubbles surface -->
+                            <div class="absolute top-0 left-0 w-full h-1 bg-amber-800"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected profile information card -->
+                <div class="w-full max-w-sm mt-4 bg-okini-cream/5 p-4 rounded-xl border border-okini-cream/10 text-center">
+                    <h4 class="font-serif-title text-lg text-okini-cream font-medium" id="current-brew-name">Etiopía Yirgacheffe en V60</h4>
+                    <p class="text-xs text-stone-400 mt-1 italic" id="current-brew-desc">Un taza brillante y limpia con notas florales pronunciadas.</p>
+                    
+                    <!-- Tasting spectrum indicators -->
+                    <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-okini-cream/10">
+                        <div>
+                            <span class="block text-[9px] text-stone-500 uppercase tracking-widest">Cuerpo</span>
+                            <span class="block text-sm font-semibold text-okini-accent" id="spec-body">Ligero</span>
+                        </div>
+                        <div>
+                            <span class="block text-[9px] text-stone-500 uppercase tracking-widest">Acidez</span>
+                            <span class="block text-sm font-semibold text-okini-accent" id="spec-acid">Alta / Limón</span>
+                        </div>
+                        <div>
+                            <span class="block text-[9px] text-stone-500 uppercase tracking-widest">Molienda</span>
+                            <span class="block text-sm font-semibold text-okini-accent" id="spec-grind">Media-Fina</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Virtual Tray Sidebar -->
+<div id="tray-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-okini-cream shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-okini-dark/10">
+    <!-- Sidebar Header -->
+    <div class="p-6 border-b border-okini-dark/10 flex items-center justify-between bg-okini-base">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-mug-hot text-xl text-okini-dark"></i>
+            <h3 class="font-serif-title text-2xl font-semibold text-okini-dark">Tu Bandeja de Pedido</h3>
+        </div>
+        <button onclick="toggleTraySidebar()" class="p-2 text-okini-dark hover:text-okini-accent" aria-label="Cerrar Bandeja">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Items Container -->
+    <div id="tray-items-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Empty Tray State -->
+        <div id="tray-empty-state" class="flex flex-col items-center justify-center py-20 text-center text-stone-500">
+            <i class="fa-solid fa-mug-saucer text-4xl text-okini-accent/40 mb-4 animate-bounce"></i>
+            <p class="font-medium text-okini-dark">Tu bandeja está libre.</p>
+            <p class="text-xs mt-2 max-w-xs">¡Agrega un café de especialidad o un delicioso postre del menú!</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="p-6 border-t border-okini-dark/10 bg-okini-base space-y-4">
+        <div class="flex justify-between items-center text-okini-dark">
+            <span class="text-sm font-medium tracking-wide uppercase">Total Estimado</span>
+            <span class="font-serif-title text-2xl font-bold" id="tray-total-price">$0.00</span>
+        </div>
+        <p class="text-[10px] text-stone-500 leading-normal">
+            * Este es un simulador de bandeja. Podrás compartir este pedido al personal del local para que lo preparen al instante cuando nos visites.
+        </p>
+        <button onclick="simulateOrderCheckout()" class="w-full py-3 bg-okini-dark hover:bg-okini-accent text-okini-cream text-xs uppercase tracking-widest font-bold rounded-full transition-all duration-300 shadow-md">
+            Confirmar Selección & Generar Ticket
+        </button>
+    </div>
+</div>
+
+<!-- Simulated Checkout Modal -->
+<div id="checkout-modal" class="fixed inset-0 bg-okini-dark/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-okini-cream rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-okini-dark/10 text-center transform scale-95 transition-transform duration-300">
+        <div class="w-16 h-16 bg-okini-green/15 text-okini-green rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 class="font-serif-title text-2xl font-bold text-okini-dark">¡Ticket Generado!</h3>
+        <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Okini Especialidad</p>
+        
+        <div class="my-6 p-4 bg-okini-base rounded-xl border border-okini-dark/5 text-left space-y-2">
+            <div class="flex justify-between text-xs text-stone-500">
+                <span>Código de Orden:</span>
+                <span class="font-bold text-okini-dark" id="modal-order-code">#OKI-7422</span>
+            </div>
+            <div class="flex justify-between text-xs text-stone-500 border-b border-okini-dark/5 pb-2">
+                <span>Fecha:</span>
+                <span class="font-bold text-okini-dark">Hoy (En Local)</span>
+            </div>
+            <div id="modal-items-summary" class="text-xs text-okini-dark space-y-1 max-h-24 overflow-y-auto">
+                <!-- Items recap -->
+            </div>
+            <div class="flex justify-between text-sm font-bold text-okini-dark border-t border-okini-dark/5 pt-2">
+                <span>Total:</span>
+                <span id="modal-order-total">$0.00</span>
+            </div>
+        </div>
+
+        <p class="text-[11px] text-stone-600 mb-6">Muestra este código en la barra de café para que empecemos la extracción de inmediato.</p>
+
+        <button onclick="closeCheckoutModal()" class="w-full py-3 bg-okini-dark hover:bg-okini-accent text-okini-cream text-xs uppercase tracking-widest font-bold rounded-full transition-all duration-300">
+            Listo, ¡Gracias! (Okini)
+        </button>
+    </div>
+</div>
+
+<!-- Reservation and Contact Section -->
+<section id="reservas" class="py-20 bg-okini-cream border-t border-okini-dark/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            
+            <!-- Contact Info & Hours (Left) -->
+            <div class="lg:col-span-5 space-y-8 flex flex-col justify-between">
+                <div>
+                    <span class="text-okini-accent text-xs font-semibold tracking-[0.25em] uppercase">Ven a visitarnos</span>
+                    <h2 class="font-serif-title text-4xl sm:text-5xl font-light text-okini-dark mt-2">¿Dónde Estamos?</h2>
+                    <div class="w-12 h-[1px] bg-okini-accent mt-4"></div>
+                    <p class="text-stone-600 mt-4 font-light leading-relaxed">
+                        Nuestro local está diseñado para ofrecer una atmósfera de tranquilidad absoluta. Visítanos para desconectarte del día, tener una charla tranquila, leer o simplemente degustar café extraordinario.
+                    </p>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-4">
+                        <div class="p-3 bg-okini-base rounded-xl text-okini-accent border border-okini-dark/5">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-okini-dark">Ubicación</h4>
+                            <p class="text-xs text-stone-600 mt-1">Calle de la Gratitud 108, Barrio El Callejón, Ciudad de México</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="p-3 bg-okini-base rounded-xl text-okini-accent border border-okini-dark/5">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-okini-dark">Horarios de Apertura</h4>
+                            <p class="text-xs text-stone-600 mt-1">Lunes a Sábado: 8:00 AM – 8:00 PM</p>
+                            <p class="text-xs text-stone-600">Domingos: 9:00 AM – 6:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-4">
+                        <div class="p-3 bg-okini-base rounded-xl text-okini-accent border border-okini-dark/5">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-okini-dark">Contacto Directo</h4>
+                            <p class="text-xs text-stone-600 mt-1">hola@okinicafe.com | +52 (55) 8765-4321</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Guest Book Counter / Dynamic Visual -->
+                <div class="bg-okini-base p-5 rounded-2xl border border-okini-dark/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] uppercase font-bold tracking-widest text-okini-accent">Aforo Actual Estimado</p>
+                        <p class="text-xs text-stone-600 mt-1">Ambiente tranquilo, ideal para lectura y trabajo.</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-2xl font-serif-title font-bold text-okini-green">Bajo</span>
+                        <span class="text-[9px] uppercase font-bold tracking-widest text-stone-400 mt-0.5">35% Ocupado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking / RSVP Form (Right) -->
+            <div class="lg:col-span-7 bg-okini-base p-8 rounded-3xl border border-okini-dark/5 shadow-xl relative flex flex-col justify-between">
+                <div>
+                    <h3 class="font-serif-title text-3xl font-light text-okini-dark mb-2">Reserva tu rincón Okini</h3>
+                    <p class="text-xs text-stone-500 mb-6">Asegura una mesa para catas privadas, reuniones importantes de trabajo, o simplemente para asegurar tu espacio de calma favorito.</p>
+                    
+                    <form id="reservation-form" onsubmit="handleReservationSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-widest text-stone-500 font-bold mb-1.5">Nombre Completo</label>
+                                <input type="text" required class="w-full px-4 py-3 bg-okini-cream border border-okini-dark/10 rounded-xl focus:outline-none focus:border-okini-accent text-sm transition-all" placeholder="Ej. Sofia Tanaka">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-widest text-stone-500 font-bold mb-1.5">Correo Electrónico</label>
+                                <input type="email" required class="w-full px-4 py-3 bg-okini-cream border border-okini-dark/10 rounded-xl focus:outline-none focus:border-okini-accent text-sm transition-all" placeholder="sofia@gmail.com">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-widest text-stone-500 font-bold mb-1.5">Fecha</label>
+                                <input type="date" required class="w-full px-4 py-3 bg-okini-cream border border-okini-dark/10 rounded-xl focus:outline-none focus:border-okini-accent text-sm transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-widest text-stone-500 font-bold mb-1.5">Hora</label>
+                                <select required class="w-full px-4 py-3 bg-okini-cream border border-okini-dark/10 rounded-xl focus:outline-none focus:border-okini-accent text-sm transition-all">
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="13:00">01:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                    <option value="19:00">07:00 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-widest text-stone-500 font-bold mb-1.5">Personas</label>
+                                <select required class="w-full px-4 py-3 bg-okini-cream border border-okini-dark/10 rounded-xl focus:outline-none focus:border-okini-accent text-sm transition-all">
+                                    <option value="1">1 Persona</option>
+                                    <option value="2" selected>2 Personas</option>
+                                    <option value="3">3 Personas</option>
+                                    <option value="4">4 Personas</option>
+                                    <option value="mas">Más de 4</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-widest text-stone-500 font-bold mb-1.5">Notas o Requerimientos Especiales (Opcional)</label>
+                            <textarea rows="3" class="w-full px-4 py-3 bg-okini-cream border border-okini-dark/10 rounded-xl focus:outline-none focus:border-okini-accent text-sm transition-all" placeholder="Ej: Mesa cerca de la ventana, silla para bebé, leche vegetal..."></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-okini-dark hover:bg-okini-accent text-okini-cream text-xs uppercase tracking-widest font-bold rounded-xl transition-all duration-300 shadow-md">
+                            Confirmar Reserva de Mesa
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Custom Inline Success Alert (No native JS alert popup) -->
+                <div id="reservation-success-msg" class="absolute inset-0 bg-okini-base rounded-3xl p-8 flex flex-col items-center justify-center text-center transition-all duration-500 transform translate-y-full opacity-0 pointer-events-none">
+                    <div class="w-16 h-16 bg-okini-green/10 text-okini-green rounded-full flex items-center justify-center text-3xl mb-4">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h4 class="font-serif-title text-3xl font-light text-okini-dark">¡Mesa Asegurada!</h4>
+                    <p class="text-sm text-stone-600 mt-2 max-w-sm">Hemos recibido tu solicitud de reserva en Okini. Te enviamos un correo de confirmación de inmediato. ¡Te esperamos pronto con el café listo!</p>
+                    <button onclick="resetReservationForm()" class="mt-6 px-6 py-2.5 bg-okini-dark hover:bg-okini-accent text-okini-cream text-xs uppercase tracking-widest font-bold rounded-full transition-all">
+                        Hacer Otra Reserva
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Guest Reviews / Community Guestbook -->
+<section class="py-16 bg-okini-base border-t border-okini-dark/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="text-okini-accent text-xs font-semibold tracking-[0.25em] uppercase">Ecos de calma</span>
+            <h3 class="font-serif-title text-2xl font-light text-okini-dark mt-1">La Comunidad Okini</h3>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-okini-cream p-6 rounded-2xl border border-okini-dark/5 shadow-sm">
+                <div class="flex text-amber-500 gap-1 mb-3 text-xs">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm italic text-stone-700 font-light">"El mejor V60 que he tomado en la ciudad. El tueste respeta totalmente el grano y la vajilla es hermosa. El espacio transmite una paz increíble."</p>
+                <div class="mt-4 pt-3 border-t border-okini-dark/5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-okini-accent/20 flex items-center justify-center font-bold text-xs text-okini-dark">AM</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-okini-dark">Andrés Mendoza</h4>
+                        <p class="text-[10px] text-stone-400">Coffee Lover Club</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-okini-cream p-6 rounded-2xl border border-okini-dark/5 shadow-sm">
+                <div class="flex text-amber-500 gap-1 mb-3 text-xs">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm italic text-stone-700 font-light">"Me encanta venir a trabajar aquí. El silencio, la música de jazz suave de fondo y el flat white con leche de avena son perfectos para concentrarse."</p>
+                <div class="mt-4 pt-3 border-t border-okini-dark/5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-okini-accent/20 flex items-center justify-center font-bold text-xs text-okini-dark">YF</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-okini-dark">Yuki Fernandez</h4>
+                        <p class="text-[10px] text-stone-400">Diseñadora de Interiores</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-okini-cream p-6 rounded-2xl border border-okini-dark/5 shadow-sm">
+                <div class="flex text-amber-500 gap-1 mb-3 text-xs">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm italic text-stone-700 font-light">"No se pierdan los rollos de cardamomo. La textura y el balance de sabor es perfecto con el espresso doble de su grano de Kenia. ¡Okini total!"</p>
+                <div class="mt-4 pt-3 border-t border-okini-dark/5 flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-okini-accent/20 flex items-center justify-center font-bold text-xs text-okini-dark">LC</div>
+                    <div>
+                        <h4 class="text-xs font-bold text-okini-dark">Laura Castillo</h4>
+                        <p class="text-[10px] text-stone-400">Pastry Enthusiast</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="bg-okini-dark text-okini-cream pt-16 pb-8 border-t border-okini-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-okini-cream/10">
+        
+        <!-- Brand identity -->
+        <div class="md:col-span-5 space-y-6">
+            <a href="#" class="flex flex-col items-start">
+                <span class="font-serif-title text-4xl font-semibold tracking-widest text-okini-cream">OKINI</span>
+                <span class="text-xs tracking-[0.25em] uppercase text-okini-accent -mt-1">Café de Especialidad</span>
+            </a>
+            <p class="text-sm text-stone-400 max-w-sm leading-relaxed font-light">
+                Uniendo el ritual japonés de la apreciación del momento con granos de café de puntaje superior de todo el mundo. Gracias por ser parte de nuestra historia.
+            </p>
+            <!-- Social links -->
+            <div class="flex space-x-4 text-stone-400">
+                <a href="#" class="hover:text-okini-accent transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                <a href="#" class="hover:text-okini-accent transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="hover:text-okini-accent transition-colors"><i class="fa-brands fa-threads text-xl"></i></a>
+                <a href="#" class="hover:text-okini-accent transition-colors"><i class="fa-brands fa-pinterest text-xl"></i></a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-okini-accent">Enlaces Rápidos</h4>
+            <ul class="space-y-2 text-sm text-stone-400">
+                <li><a href="#filosofia" class="hover:text-okini-cream transition-colors">Nuestra Filosofía</a></li>
+                <li><a href="#menu" class="hover:text-okini-cream transition-colors">Menú Interactivo</a></li>
+                <li><a href="#simulador" class="hover:text-okini-cream transition-colors">Laboratorio de Tazas</a></li>
+                <li><a href="#reservas" class="hover:text-okini-cream transition-colors">Contacto / Reservas</a></li>
+            </ul>
+        </div>
+
+        <!-- Newsletter Subscription -->
+        <div class="md:col-span-4 space-y-4">
+            <h4 class="text-xs font-bold uppercase tracking-widest text-okini-accent">El Diario de Okini</h4>
+            <p class="text-xs text-stone-400 leading-normal">Recibe de manera periódica invitaciones para catas exclusivas de microlotes recién llegados, recetas de filtrado en casa y novedades sobre talleres.</p>
+            <div class="flex">
+                <input type="email" placeholder="Tu correo electrónico" class="px-4 py-2 bg-okini-base/10 text-xs border border-okini-cream/20 focus:border-okini-accent rounded-l-lg w-full focus:outline-none">
+                <button class="bg-okini-accent hover:bg-okini-green text-okini-cream px-4 py-2 text-xs uppercase tracking-widest font-bold rounded-r-lg transition-colors">Unirme</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copyright and bottom legal notes -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
+        <p>&copy; 2026 Okini Café de Especialidad. Todos los derechos reservados. Diseñado bajo el concepto de Gratitud.</p>
+        <div class="flex space-x-4">
+            <a href="#" class="hover:underline">Políticas de Privacidad</a>
+            <span>&bull;</span>
+            <a href="#" class="hover:underline">Terminos de Servicio</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // --- SPECIALTY MENU DATABASE ---
+    const menuData = [
+        {
+            id: 'm1',
+            name: 'V60 Pour Over',
+            category: 'filtrados',
+            price: 5.50,
+            desc: 'Extracción manual limpia y compleja con notas de cata florales y ácidas dependiendo del origen de temporada.',
+            notes: 'Acompañado con notas de origen explicadas.',
+            image: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm2',
+            name: 'Chemex Artesanal',
+            category: 'filtrados',
+            price: 6.00,
+            desc: 'Filtros más gruesos que entregan una taza sumamente limpia, de cuerpo sutil y dulzura acentuada.',
+            notes: 'Ideal para compartir (2 tazas).',
+            image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm3',
+            name: 'Prensa Francesa Orgánica',
+            category: 'filtrados',
+            price: 5.00,
+            desc: 'Extracción por inmersión completa que preserva todos los aceites naturales del café, con mucho cuerpo.',
+            notes: 'Cuerpo robusto y denso.',
+            image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm4',
+            name: 'Espresso Doble',
+            category: 'espresso',
+            price: 3.50,
+            desc: 'Extracción concentrada de 36ml bajo el estricto perfil de tueste Okini. Intenso, cremoso y aromático.',
+            notes: 'Doble shot (Grano Origen único).',
+            image: 'https://images.unsplash.com/photo-1510707577719-0d7eed5b6b44?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm5',
+            name: 'Flat White Minimalista',
+            category: 'espresso',
+            price: 4.50,
+            desc: 'Doble shot de espresso balanceado con leche micro-espumada a temperatura perfecta (60°C).',
+            notes: 'Vajilla artesanal de cerámica.',
+            image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm6',
+            name: 'Matcha Latte Ceremonial',
+            category: 'especiales',
+            price: 5.50,
+            desc: 'Té matcha de grado ceremonial importado de Uji, Kioto. Batido tradicionalmente en Chawan y micro-espumado.',
+            notes: 'Opción con leche de avena incluida.',
+            image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm7',
+            name: 'Espresso Tonic Refresh',
+            category: 'especiales',
+            price: 5.00,
+            desc: 'Tónica premium, hielo cristalino y un shot de nuestro café de origen de Etiopía con notas cítricas marcadas.',
+            notes: 'Refrescante & burbujeante.',
+            image: 'https://images.unsplash.com/photo-1513530534585-c7b1394c6d51?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm8',
+            name: 'Rollo de Cardamomo & Canela',
+            category: 'reposteria',
+            price: 4.00,
+            desc: 'Masa madre fermentada durante 24 horas, perfumada con cardamomo molido y espolvoreado con azúcar perlada.',
+            notes: 'Horneado cada mañana.',
+            image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=300&auto=format&fit=crop'
+        },
+        {
+            id: 'm9',
+            name: 'Tarta de Matcha & Lima',
+            category: 'reposteria',
+            price: 4.50,
+            desc: 'Base crujiente de almendra con ganache cremoso de matcha ceremonial y una infusión refrescante de lima ácida.',
+            notes: '100% libre de gluten.',
+            image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=300&auto=format&fit=crop'
+        }
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let cart = [];
+    let activeGrano = 'etiopia';
+    let activeMetodo = 'v60';
+
+    // --- SIMULATOR DATABASE CONFIGS ---
+    const granoConfig = {
+        etiopia: {
+            name: 'Etiopía Yirgacheffe',
+            notes: 'Cuerpo ligero, acidez brillante que asemeja a la bergamota y té de jazmín con final sedoso.',
+            body: 'Ligero',
+            acidity: 'Alta / Cítrica',
+            grind: 'Media-Fina',
+            color: 'rgba(160, 110, 75, 0.7)' // lighter brown
+        },
+        colombia: {
+            name: 'Colombia Huila Pink Bourbon',
+            notes: 'Perfil sumamente dulce con notas marcadas de nectarina, panela y sutil chocolate blanco de fondo.',
+            body: 'Medio',
+            acidity: 'Media / Frutal',
+            grind: 'Media',
+            color: 'rgba(121, 74, 40, 0.85)' // warm rich brown
+        },
+        kenia: {
+            name: 'Kenia Nyeri AA',
+            notes: 'Explosión de frutos rojos y grosella negra con cuerpo jugoso que persiste hermosamente en el paladar.',
+            body: 'Medio-Alto',
+            acidity: 'Alta / Málica',
+            grind: 'Media-Gruesa',
+            color: 'rgba(80, 40, 20, 0.95)' // very dark brown
+        }
+    };
+
+    const metodoConfig = {
+        v60: {
+            name: 'V60 Hario',
+            ratio: '1:16 (15g café / 240g agua)',
+            time: '2m 45s'
+        },
+        chemex: {
+            name: 'Chemex Clásica',
+            ratio: '1:15 (20g café / 300g agua)',
+            time: '3m 30s'
+        },
+        prensa: {
+            name: 'Prensa Francesa',
+            ratio: '1:14 (22g café / 308g agua)',
+            time: '4m 00s'
+        }
+    };
+
+    // --- WINDOW ONLOAD INITIALIZATIONS ---
+    window.onload = function() {
+        renderMenu('todos');
+        updateTrayCount();
+        
+        // Header scroll behavior
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-okini-base/95', 'shadow-sm', 'h-16');
+                header.classList.remove('h-20');
+            } else {
+                header.classList.remove('bg-okini-base/95', 'shadow-sm', 'h-16');
+                header.classList.add('h-20');
+            }
+        });
+    };
+
+    // --- INTERACTIVE MENU LOGIC ---
+    function renderMenu(category) {
+        const container = document.getElementById('menu-container');
+        container.innerHTML = '';
+
+        const filtered = category === 'todos' ? menuData : menuData.filter(item => item.category === category);
+
+        filtered.forEach(item => {
+            // Check if item is already in tray to display correct icon
+            const isInTray = cart.some(cartItem => cartItem.id === item.id);
+            const buttonClass = isInTray 
+                ? 'bg-okini-green text-okini-cream' 
+                : 'bg-okini-dark hover:bg-okini-accent text-okini-cream';
+            const buttonText = isInTray 
+                ? '<i class="fa-solid fa-check"></i> En Bandeja' 
+                : '<i class="fa-solid fa-plus"></i> Añadir a Bandeja';
+
+            const card = `
+                <div class="bg-okini-cream rounded-2xl overflow-hidden border border-okini-dark/5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <!-- Image Container -->
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/300x200/3E2723/FAF8F5?text=Okini+Cafe';">
+                            <span class="absolute top-3 right-3 text-[10px] uppercase font-bold tracking-widest bg-okini-cream px-2.5 py-1 rounded-full border border-okini-dark/5 text-okini-accent">
+                                ${item.category}
+                            </span>
+                        </div>
+                        
+                        <!-- Details Content -->
+                        <div class="p-6">
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-serif-title text-2xl font-semibold text-okini-dark leading-tight">${item.name}</h3>
+                                <span class="font-serif-title text-xl font-bold text-okini-dark">$${item.price.toFixed(2)}</span>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1 italic font-light">${item.notes}</p>
+                            <p class="text-sm text-stone-600 mt-3 leading-relaxed font-light">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Button Bar -->
+                    <div class="p-6 pt-0">
+                        <button onclick="addToTray('${item.id}')" class="w-full py-3 ${buttonClass} text-xs uppercase tracking-widest font-bold rounded-xl transition-all duration-300 flex items-center justify-center gap-2">
+                            ${buttonText}
+                        </button>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += card;
+        });
+    }
+
+    function filterMenu(category) {
+        // Toggle active styling on buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('bg-okini-dark', 'text-okini-cream');
+            btn.classList.add('bg-okini-cream', 'text-okini-dark');
+        });
+
+        const activeBtn = document.getElementById(`btn-filter-${category}`);
+        activeBtn.classList.remove('bg-okini-cream', 'text-okini-dark');
+        activeBtn.classList.add('bg-okini-dark', 'text-okini-cream');
+
+        renderMenu(category);
+    }
+
+    // --- CART / TRAY FUNCTIONS ---
+    function toggleTraySidebar() {
+        const sidebar = document.getElementById('tray-sidebar');
+        sidebar.classList.toggle('translate-x-full');
+    }
+
+    function addToTray(id) {
+        const item = menuData.find(i => i.id === id);
+        const existing = cart.find(c => c.id === id);
+
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({ ...item, qty: 1 });
+        }
+
+        updateTrayCount();
+        renderTrayItems();
+        
+        // Re-render menu to update button state
+        const activeFilter = document.querySelector('.filter-btn.bg-okini-dark').id.replace('btn-filter-', '');
+        renderMenu(activeFilter);
+
+        // Open tray sidebar to give immediate visual confirmation
+        const sidebar = document.getElementById('tray-sidebar');
+        sidebar.classList.remove('translate-x-full');
+    }
+
+    function removeFromTray(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateTrayCount();
+        renderTrayItems();
+
+        // Update menu buttons
+        const activeFilter = document.querySelector('.filter-btn.bg-okini-dark').id.replace('btn-filter-', '');
+        renderMenu(activeFilter);
+    }
+
+    function updateQty(id, change) {
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            item.qty += change;
+            if (item.qty <= 0) {
+                removeFromTray(id);
+                return;
+            }
+        }
+        updateTrayCount();
+        renderTrayItems();
+    }
+
+    function updateTrayCount() {
+        const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+        document.getElementById('tray-count').innerText = totalQty;
+    }
+
+    function renderTrayItems() {
+        const list = document.getElementById('tray-items-list');
+        const emptyState = document.getElementById('tray-empty-state');
+        const totalEl = document.getElementById('tray-total-price');
+        
+        list.innerHTML = '';
+        
+        if (cart.length === 0) {
+            emptyState.style.display = 'flex';
+            list.appendChild(emptyState);
+            totalEl.innerText = '$0.00';
+            return;
+        } else {
+            emptyState.style.display = 'none';
+        }
+
+        let runningTotal = 0;
+
+        cart.forEach(item => {
+            const itemCost = item.price * item.qty;
+            runningTotal += itemCost;
+
+            const itemHtml = `
+                <div class="flex gap-4 p-3 bg-okini-cream rounded-xl border border-okini-dark/5 items-center justify-between shadow-sm animate-fade-in">
+                    <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover" onerror="this.src='https://placehold.co/100x100/3E2723/FAF8F5?text=Cup';">
+                    
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-semibold text-okini-dark truncate">${item.name}</h4>
+                        <p class="text-xs text-okini-accent font-serif-title font-bold mt-0.5">$${item.price.toFixed(2)} c/u</p>
+                    </div>
+
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-md bg-okini-base hover:bg-okini-accent hover:text-okini-cream text-xs flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="text-xs font-semibold text-okini-dark w-4 text-center">${item.qty}</span>
+                        <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-md bg-okini-base hover:bg-okini-accent hover:text-okini-cream text-xs flex items-center justify-center transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <button onclick="removeFromTray('${item.id}')" class="text-stone-400 hover:text-rose-600 transition-all p-1" aria-label="Eliminar item">
+                        <i class="fa-regular fa-trash-can text-sm"></i>
+                    </button>
+                </div>
+            `;
+            list.innerHTML += itemHtml;
+        });
+
+        totalEl.innerText = `$${runningTotal.toFixed(2)}`;
+    }
+
+    // --- CHECKOUT SIMULATION ---
+    function simulateOrderCheckout() {
+        if (cart.length === 0) {
+            alertBox("Tu bandeja está vacía actualmente. Por favor, selecciona elementos del menú para generar un ticket.");
+            return;
+        }
+
+        const code = '#OKI-' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('modal-order-code').innerText = code;
+
+        const summaryEl = document.getElementById('modal-items-summary');
+        summaryEl.innerHTML = '';
+
+        let runningTotal = 0;
+        cart.forEach(item => {
+            const cost = item.price * item.qty;
+            runningTotal += cost;
+            summaryEl.innerHTML += `
+                <div class="flex justify-between">
+                    <span>${item.qty}x ${item.name}</span>
+                    <span>$${cost.toFixed(2)}</span>
+                </div>
+            `;
+        });
+
+        document.getElementById('modal-order-total').innerText = `$${runningTotal.toFixed(2)}`;
+
+        // Close tray sidebar and open modal
+        document.getElementById('tray-sidebar').classList.add('translate-x-full');
+        document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+        document.getElementById('checkout-modal').classList.add('hidden');
+        // Clear cart
+        cart = [];
+        updateTrayCount();
+        renderTrayItems();
+        // Update menu buttons back to add
+        renderMenu('todos');
+    }
+
+    // --- INTERACTIVE COFFEE BREW SIMULATOR LOGIC ---
+    function setSimGrano(granoId) {
+        activeGrano = granoId;
+        document.querySelectorAll('.sim-grano-btn').forEach(btn => {
+            btn.classList.remove('border-okini-accent', 'active', 'border-2');
+            btn.classList.add('border-okini-cream/10', 'border');
+        });
+        const currentBtn = document.getElementById(`grano-${granoId}`);
+        currentBtn.classList.remove('border-okini-cream/10', 'border');
+        currentBtn.classList.add('border-okini-accent', 'active', 'border-2');
+
+        updateSimulatorDetails();
+    }
+
+    function setSimMetodo(metodoId) {
+        activeMetodo = metodoId;
+        document.querySelectorAll('.sim-metodo-btn').forEach(btn => {
+            btn.classList.remove('border-okini-accent', 'active', 'border-2');
+            btn.classList.add('border-okini-cream/10', 'border');
+        });
+        const currentBtn = document.getElementById(`metodo-${metodoId}`);
+        currentBtn.classList.remove('border-okini-cream/10', 'border');
+        currentBtn.classList.add('border-okini-accent', 'active', 'border-2');
+
+        updateSimulatorDetails();
+    }
+
+    function updateSimulatorDetails() {
+        const grano = granoConfig[activeGrano];
+        const metodo = metodoConfig[activeMetodo];
+
+        document.getElementById('current-brew-name').innerText = `${grano.name} en ${metodo.name}`;
+        document.getElementById('current-brew-desc').innerText = grano.notes;
+        
+        document.getElementById('spec-body').innerText = grano.body;
+        document.getElementById('spec-acid').innerText = grano.acidity;
+        document.getElementById('spec-grind').innerText = grano.grind;
+
+        // Reset visual cup status
+        document.getElementById('liquid-cup').style.height = '0%';
+        document.getElementById('steam-container').classList.add('hidden');
+        document.getElementById('brew-status').innerText = 'Listo para iniciar';
+        document.getElementById('brew-status').className = 'font-bold text-okini-green';
+    }
+
+    function runBrewSimulation() {
+        const statusEl = document.getElementById('brew-status');
+        const cup = document.getElementById('liquid-cup');
+        const steam = document.getElementById('steam-container');
+        const granoColor = granoConfig[activeGrano].color;
+
+        statusEl.innerText = 'Moliendo granos...';
+        statusEl.className = 'font-bold text-amber-500 animate-pulse';
+        cup.style.height = '0%';
+        steam.classList.add('hidden');
+
+        // Step-by-step extraction animation
+        setTimeout(() => {
+            statusEl.innerText = 'Pre-infusión (Vertiendo agua caliente)...';
+            
+            setTimeout(() => {
+                statusEl.innerText = 'Extrayendo sabores de origen...';
+                cup.style.backgroundColor = granoColor;
+                cup.style.height = '100%';
+                cup.style.transition = 'height 4s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                setTimeout(() => {
+                    statusEl.innerText = '¡Extracción completada con éxito!';
+                    statusEl.className = 'font-bold text-okini-green';
+                    steam.classList.remove('hidden');
+                }, 4000);
+
+            }, 1500);
+
+        }, 1200);
+    }
+
+    // --- RESERVATION MANAGEMENT ---
+    function handleReservationSubmit(event) {
+        event.preventDefault();
+        
+        // Show simulated loading on button
+        const form = document.getElementById('reservation-form');
+        const btn = form.querySelector('button[type="submit"]');
+        const originalText = btn.innerText;
+        btn.innerText = "Procesando Reserva...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            // Success animation
+            const successMsg = document.getElementById('reservation-success-msg');
+            successMsg.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
+            successMsg.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            
+            btn.innerText = originalText;
+            btn.disabled = false;
+            form.reset();
+        }, 1500);
+    }
+
+    function resetReservationForm() {
+        const successMsg = document.getElementById('reservation-success-msg');
+        successMsg.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
+        successMsg.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+    }
+
+    // --- MOBILE MENU FUNCTIONALITY ---
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('menu-icon');
+        menu.classList.toggle('hidden');
+        
+        if (menu.classList.contains('hidden')) {
+            icon.className = 'fa-solid fa-bars text-xl';
+        } else {
+            icon.className = 'fa-solid fa-xmark text-xl';
+        }
+    }
+
+    // --- CUSTOM MESSAGE BOX FALLBACK (No Native alerts) ---
+    function alertBox(message) {
+        // Create an elegant custom popup toast
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-okini-dark text-okini-cream text-xs uppercase tracking-widest font-bold px-6 py-4 rounded-xl shadow-2xl border border-okini-accent/20 z-50 flex items-center gap-3 transition-all duration-300 opacity-0';
+        toast.innerHTML = `<i class="fa-solid fa-circle-info text-okini-accent"></i> <span>${message}</span>`;
+        
+        document.body.appendChild(toast);
+        setTimeout(() => { toast.classList.remove('opacity-0'); }, 100);
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => { toast.remove(); }, 300);
+        }, 3500);
+    }
+</script>
+
+</body>
+</html>
